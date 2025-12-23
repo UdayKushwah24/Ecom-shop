@@ -1,0 +1,64 @@
+<% layout('layouts/boilerplate.ejs') %>
+
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+
+<div class="container mt-4">
+  <h1 class="display-6 fw-normal">Checkout</h1>
+
+  <div class="row mt-3">
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Order Summary</h5>
+
+          <ul class="list-group list-group-flush mt-2">
+            <% for(const item of items) { %>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="<%= item.product.img %>" alt="<%= item.product.name %>" style="width: 48px; height: 48px; object-fit: cover;" class="rounded" />
+                  <div>
+                    <div class="fw-semibold"><%= item.product.name %></div>
+                    <div class="small text-muted">Qty: <%= item.qty %></div>
+                  </div>
+                </div>
+                <div class="fw-semibold">₹ <%= item.linePrice %></div>
+              </li>
+            <% } %>
+          </ul>
+
+          <div class="d-flex justify-content-between mt-3">
+            <div class="fw-semibold">Total</div>
+            <div class="fw-semibold">₹ <%= cart.totalPrice %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5 mt-3 mt-lg-0">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Payment</h5>
+          <p class="small text-muted mb-3">This is a demo payment (no gateway).</p>
+
+          <form action="/checkout/pay" method="POST">
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input class="form-control" name="name" placeholder="Enter name" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Address</label>
+              <textarea class="form-control" name="address" rows="2" placeholder="Enter address" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Pay Now</button>
+          </form>
+
+          <a href="/cart" class="btn btn-link w-100 mt-2">Back to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

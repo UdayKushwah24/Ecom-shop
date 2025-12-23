@@ -1,0 +1,84 @@
+<% layout('layouts/boilerplate.ejs') %>
+
+    <%- include('../partials/navbar') %>
+
+
+    <div class="row px-4">
+
+        <div class="col-md-6 my-3 mx-auto">
+            <form action="/products/<%= foundProduct._id%>?_method=PATCH" method="POST" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label class="form-label fs-5 fw-semibold" for="naam"> Name : </label>
+                    <input type="text" class="form-control fs-7" name="name" id="naam"
+                        value="<%= foundProduct.name %>"  title="Enter the name of the Product" placeholder="Name of the Product" required>
+                    <!-- <div class="valid-feedback">
+                        Looks good!
+                    </div> -->
+                    <div class="invalid-feedback">
+                        Please enter the product name
+                    </div>
+                    <br>
+
+                    <label class="form-label fs-5 fw-semibold" for="image">Image URL : </label>
+                    <input type="text" class="form-control fs-6" name="img" id="image"
+                        value="<%= foundProduct.img %>"    title="Enter the url of the imgage" placeholder="Image URL" required>
+                    <!-- <div class="valid-feedback">
+                        Looks good!
+                    </div> -->
+                    <div class="invalid-feedback">
+                        Please upload the image url
+                    </div>
+                    <br>
+
+                    <label class="form-label fs-5 fw-semibold" for="paise">Price : </label>
+                    <input type="Number" class="form-control fs-6" name="price" id="paise"
+                        value="<%= foundProduct.price %>"    title="Enter the price of the Product" placeholder="Enter the Price" required>
+                    <!-- <div class="valid-feedback">
+                        Looks good!
+                    </div> -->
+                    <div class="invalid-feedback">
+                        Please enter the price
+                    </div>
+                    <br>
+
+                    <label class="form-label fs-5 fw-semibold" for="description">Description :</label>
+                    <textarea name="desc" class="form-control fs-6" id="description"
+                           title="Enter the description of the Product" placeholder="Description of the product"
+                        rows="4" required><%= foundProduct.desc %></textarea>
+                        <!-- <div class="valid-feedback">
+                            Looks good!
+                        </div> -->
+                        <div class="invalid-feedback">
+                            Please enter the description
+                        </div>
+                        <br>
+                    <button class="btn btn-sm btn-primary">Edit Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Example starter JavaScript for disabling form submissions if there are invalid fields
+            (() => {
+                'use strict'
+
+                // Fetch all the forms we want to apply custom Bootstrap validation styles to
+                const forms = document.querySelectorAll('.needs-validation')
+
+                // Loop over them and prevent submission
+                Array.from(forms).forEach(form => {
+                    form.addEventListener('submit', event => {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+            })()
+    </script>
+</body>
+
+</html>

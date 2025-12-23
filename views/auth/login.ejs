@@ -1,0 +1,82 @@
+<!-- <% layout('layouts/boilerplate.ejs') %>
+
+<div class="row ">
+
+    <div class="col-md-5 mx-auto p-3 mt-5 border border-secondary-subtle rounded shadow">
+        <%- include('../partials/flash') %>
+            <h1 class="display-6 fw-semibold ">Login</h1>
+            <form action="/register" method="post">
+                <div>
+                    <label for="username" class="form-label">Username : </label>
+                    <input type="text" class="form-control mb-2" name="username" id="username"
+                        placeholder="Username">
+                </div>
+               
+                <div>
+                    <label for="pass" class="form-label">Password : </label>
+                    <input type="password" class="form-control mb-2" name="password" id="pass"
+                        placeholder="Password">
+                </div>
+                <button type="submit" class="btn btn-sm btn-success mt-3">Login</button>
+                <p class="fw-light mt-2">Don't have an account, <a href="/register">Signup</a></p>
+            </form>
+
+    </div>
+
+</div> -->
+
+
+
+
+
+
+
+
+
+
+
+
+<% layout('layouts/boilerplate.ejs') %>
+
+    <div class="row ">
+
+        <div class="col-md-5 mx-auto p-3 mt-5 border border-secondary-subtle rounded shadow">
+            <%- include('../partials/flash') %>
+                <h1 class="display-6 fw-semibold ">Login</h1>
+                <form action="/login" method="post">
+                    <div>
+                        <label for="username" class="form-label">Username : </label>
+                        <input type="text" class="form-control mb-2" name="username" id="username"
+                            placeholder="Username">
+                    </div>
+                    <!-- <div>
+                        <label for="pass" class="form-label">Password : </label>
+                        <input type="password" class="form-control mb-2" name="password" id="pass" placeholder="Password">
+                    </div> -->
+                    <!-- <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" id="password" class="form-control" placeholder="Enter password">
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                👁️
+                            </button>
+                        </div>
+                    </div> -->
+<div>
+    <label for="pass" class="form-label">Password : </label>
+    <div class="input-group">
+        <input type="password" class="form-control " name="password" id="pass" placeholder="Password">
+        <button class="btn btn-outline-secondary px-2 py-1" type="button" id="togglePassword">👁️</button>
+    </div>
+</div>
+               
+                        <button type="submit" class="btn btn-sm btn-success mt-3">Login</button>
+                        <p class="fw-light mt-2">Don't have an account, <a href="/register"><b> Signup</b></a></p>
+                </form>
+
+
+        </div>
+
+    </div>
+ 
+
